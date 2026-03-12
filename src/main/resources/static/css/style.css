@@ -239,3 +239,37 @@ textarea.form-control {
     gap: 5px;
     flex-wrap: wrap;
 }
+
+.status-panel{
+    justify-content:space-between;
+    text-align: center;
+}
+
+.badge-bg-success {
+    background-color: #5cff2f;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.badge-bg-warning{
+    background-color: red;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.btn-group-mb-3{
+    text-align: center;
+    padding-top: 20px;
+}
+
+.btn-primary2{
+    background-color: blue;
+    border-radius: 10px;
+    color: black;
+}
+
+.btn-outline-primary2{
+color: black;
+    background-color: blue;
+    border-radius: 10px;
+}

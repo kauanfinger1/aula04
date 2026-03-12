@@ -6,10 +6,7 @@ import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -22,9 +19,45 @@ public class TarefaController {
         this.tarefaService = tarefaService;
     }
 
+    // Lista todas as tarefas (página inicial)
     @GetMapping
     public String listar(Model model) {
-        model.addAttribute("tarefas", tarefaService.listarTodas());
+        var todas = tarefaService.listarTodas();
+
+        long concluidas = todas.stream().filter(Tarefa::getConcluida).count();
+        long pendentes = todas.size() - concluidas;
+
+        model.addAttribute("tarefas", todas);
+        model.addAttribute("concluidas", concluidas);
+        model.addAttribute("pendentes", pendentes);
+        model.addAttribute("filtro", "todas"); // botão ativo
+
+        return "tarefas/lista";
+    }
+
+    // Filtra tarefas por status: "pendentes", "concluidas" ou "todas"
+    @GetMapping("/filtro/{status}")
+    public String filtrarPorStatus(@PathVariable String status, Model model) {
+        var todas = tarefaService.listarTodas();
+
+        var filtradas = switch (status.toLowerCase()) {
+            case "concluidas" -> todas.stream()
+                    .filter(Tarefa::getConcluida)
+                    .toList();
+            case "pendentes" -> todas.stream()
+                    .filter(t -> !t.getConcluida())
+                    .toList();
+            default -> todas;
+        };
+
+        long concluidas = todas.stream().filter(Tarefa::getConcluida).count();
+        long pendentes = todas.size() - concluidas;
+
+        model.addAttribute("tarefas", filtradas);
+        model.addAttribute("concluidas", concluidas);
+        model.addAttribute("pendentes", pendentes);
+        model.addAttribute("filtro", status);
+
         return "tarefas/lista";
     }
 
@@ -55,21 +88,14 @@ public class TarefaController {
 
         boolean isNova = tarefa.getId() == null;
 
-        // Se estiver editando, preservar a data de criação original
         if (!isNova) {
-            tarefaService.buscarPorId(tarefa.getId()).ifPresent(existente -> {
-                tarefa.setDataCriacao(existente.getDataCriacao());
-            });
+            tarefaService.buscarPorId(tarefa.getId())
+                    .ifPresent(existente -> tarefa.setDataCriacao(existente.getDataCriacao()));
         }
 
         tarefaService.salvar(tarefa);
 
-        if (isNova) {
-            redirectAttributes.addFlashAttribute("mensagem", "Tarefa criada!");
-        } else {
-            redirectAttributes.addFlashAttribute("mensagem", "Tarefa atualizada!");
-        }
-
+        redirectAttributes.addFlashAttribute("mensagem", isNova ? "Tarefa criada!" : "Tarefa atualizada!");
         return "redirect:/tarefas";
     }
 
