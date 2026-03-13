@@ -28,6 +28,7 @@ public class TarefaController {
         long pendentes = todas.size() - concluidas;
 
         model.addAttribute("tarefas", todas);
+        model.addAttribute("listarTodas", todas.size());
         model.addAttribute("concluidas", concluidas);
         model.addAttribute("pendentes", pendentes);
         model.addAttribute("filtro", "todas"); // botão ativo
@@ -54,6 +55,7 @@ public class TarefaController {
         long pendentes = todas.size() - concluidas;
 
         model.addAttribute("tarefas", filtradas);
+        model.addAttribute("listarTodas", todas.size());
         model.addAttribute("concluidas", concluidas);
         model.addAttribute("pendentes", pendentes);
         model.addAttribute("filtro", status);

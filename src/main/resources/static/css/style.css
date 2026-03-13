@@ -273,3 +273,10 @@ color: black;
     background-color: blue;
     border-radius: 10px;
 }
+
+.badge-bg-total{
+    background-color: gray;
+    border-radius: 5px;
+    padding: 10px;
+    margin-left: 5px;
+}

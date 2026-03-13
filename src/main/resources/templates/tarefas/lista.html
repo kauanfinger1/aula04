@@ -8,11 +8,12 @@
         <a th:href="@{/tarefas/novo}" class="btn btn-primary">Nova Tarefa</a>
 
         <div class="status-panel">
+            <span class="badge-bg-total">Total: <span th:text="${listarTodas}">0</span></span>
             <span class="badge-bg-success">Concluídas: <span th:text="${concluidas}">0</span></span>
             <span class="badge-bg-warning">Pendentes: <span th:text="${pendentes}">0</span></span>
         </div>
 
-        <div class="btn-group-mb-3" role="group">
+        <div class="btn-group mb-3" role="group">
             <a th:href="@{/tarefas/filtro/todas}"
                th:classappend="${filtro == null or filtro == 'todas'} ? 'btn btn-primary2' : 'btn btn-outline-primary2'">
                 Todas
